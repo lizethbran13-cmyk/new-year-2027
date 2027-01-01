@@ -52,7 +52,7 @@ button{margin-top:4vh;background:transparent;color:#FFD166;border:2px solid #FFD
 </main>
 <script>
 const TARGET=new Date("2027-01-01T00:00:00-08:00").getTime();
-const WINS=["Started homeschool 6th grade with Miacademy","Launched Tortuga Scan 2.0 with Torty and Luna","Opened Bothub in the Grok Arcade","Premiered Rat Force Episodes 1 to 3 and the first comic","Won a round-of-16 pickleball match with Dad","Built a whole team of helper bots"];
+const WINS=["Started homeschool 6th grade with Miacademy","Launched Tortuga Scan 2.0 with Torty and Luna","Opened Bothub in the Grok Arcade","Premiered Rat Force Episodes 1 to 3 and the first comic","Built a whole team of helper bots"];
 const RES=["Play pickleball every week and chase that championship","Finish Miacademy lessons strong, a little every school day","Make Rat Force Episode 4 starring Snowie","Go to bed a bit earlier, night owl","Take great care of Martina, Candy, Luna, Pi-rat and Snowie"];
 document.getElementById('wins').innerHTML=WINS.map(w=>`<div class="card">&#9733; ${w}</div>`).join('');
 document.getElementById('res').innerHTML=RES.map((r,i)=>`<div class="card b">${i+1}. ${r}</div>`).join('');
