@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027</title>
+<style>
+html,body{margin:0;background:#080A24;color:#F5F3FF;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;background:radial-gradient(ellipse at top,#1B1F5E 0%,#080A24 70%);z-index:0}
+#fx{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
+main{position:relative;z-index:2;max-width:1800px;margin:0 auto;padding:4vh 4vw 8vh;text-align:center}
+.label{color:#FFD166;letter-spacing:.3em;text-transform:uppercase;font-size:clamp(16px,2vw,34px);margin-bottom:.6em;font-weight:700}
+#count{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+#clock{font-size:clamp(72px,17vw,360px);font-weight:900;line-height:1;margin:3vh 0;font-variant-numeric:tabular-nums;animation:glow 3s infinite}
+#clock.ten{font-size:clamp(160px,40vw,700px);animation:pulse 1s infinite}
+.sub{font-size:clamp(18px,2.2vw,40px);opacity:.85}
+button{margin-top:4vh;background:transparent;color:#FFD166;border:2px solid #FFD166;border-radius:999px;padding:.5em 1.2em;font-size:clamp(15px,1.6vw,30px);cursor:pointer}
+#party{display:none}
+.big{font-size:clamp(56px,10vw,220px);font-weight:900;line-height:1.05;animation:pop 1.2s ease-out both,glow 3s infinite 1.2s}
+.year{font-size:clamp(90px,16vw,340px);font-weight:900;line-height:1;color:#FFD166;animation:pop 1.6s ease-out both}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:3vw;margin-top:4vh}
+.list{display:grid;gap:.5em}
+.card{padding:.6em .9em;border-radius:18px;background:rgba(255,255,255,.08);border:2px solid rgba(255,209,102,.45);font-size:clamp(18px,2.2vw,40px);text-align:left;line-height:1.25}
+.card.b{background:rgba(76,201,240,.12);border-color:rgba(76,201,240,.5)}
+.grapes-title{font-size:clamp(48px,8vw,180px);font-weight:900;animation:glow 2s infinite}
+.grapes{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2vw;font-size:clamp(36px,5vw,100px)}
+.grape{width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#D9B8FF,#7B2CBF 60%,#3C096C);box-shadow:0 0 18px rgba(179,136,255,.8);animation:bounce 1.2s ease-in-out infinite;display:flex;align-items:center;justify-content:center;font-size:.38em;font-weight:800}
+.f1{animation:fadein 1s ease-out .8s both}.f2{animation:fadein 1s ease-out 1.8s both}.f3{animation:fadein 1s ease-out 3s both;margin-top:6vh}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes glow{0%,100%{text-shadow:0 0 14px #FFD166,0 0 36px #EF476F}50%{text-shadow:0 0 26px #4CC9F0,0 0 60px #F72585}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-.4em)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+</style></head><body>
+<div id="bg"></div><canvas id="fx"></canvas>
+<main>
+<section id="count">
+<div class="label" style="font-size:clamp(20px,3vw,56px)">Countdown to 2027</div>
+<div id="clock">--:--:--</div>
+<div class="sub">Henderson, Nevada, Pacific time</div>
+<div><button id="prev">Preview midnight</button></div>
+</section>
+<section id="party">
+<div class="big">Happy New Year!</div>
+<div class="year">2027</div>
+<div class="cols">
+<div class="f1"><div class="label">2026 highlights</div><div class="list" id="wins"></div></div>
+<div class="f2"><div class="label">Resolutions for 2027</div><div class="list" id="res"></div></div>
+</div>
+<div class="f3"><div class="grapes-title">Now the grapes!</div>
+<div class="sub" style="margin:.4em 0 1em;opacity:.9">12 grapes, one for each month. Make a wish with every one.</div>
+<div class="grapes" id="grapes"></div></div>
+<div><button id="back">Back to countdown</button></div>
+</section>
+</main>
+<script>
+const TARGET=new Date("2027-01-01T00:00:00-08:00").getTime();
+const WINS=["Started homeschool 6th grade with Miacademy","Launched Tortuga Scan 2.0 with Torty and Luna","Opened Bothub in the Grok Arcade","Premiered Rat Force Episodes 1 to 3 and the first comic","Won a round-of-16 pickleball match with Dad","Built a whole team of helper bots"];
+const RES=["Play pickleball every week and chase that championship","Finish Miacademy lessons strong, a little every school day","Make Rat Force Episode 4 starring Snowie","Go to bed a bit earlier, night owl","Take great care of Martina, Candy, Luna, Pi-rat and Snowie"];
+document.getElementById('wins').innerHTML=WINS.map(w=>`<div class="card">&#9733; ${w}</div>`).join('');
+document.getElementById('res').innerHTML=RES.map((r,i)=>`<div class="card b">${i+1}. ${r}</div>`).join('');
+document.getElementById('grapes').innerHTML=Array.from({length:12},(_,i)=>`<div class="grape" style="animation-delay:${i*0.1}s">${i+1}</div>`).join('');
+let preview=false,party=false,rate=60;
+const clock=document.getElementById('clock'),cnt=document.getElementById('count'),pty=document.getElementById('party');
+const pad=n=>n<10?'0'+n:''+n;
+function show(p){if(p===party)return;party=p;cnt.style.display=p?'none':'flex';pty.style.display=p?'block':'none';rate=p?14:60;window.scrollTo(0,0);}
+function upd(){const left=Math.max(0,TARGET-Date.now());show(preview||left===0);if(!party){if(left<=10000){clock.className='ten';clock.textContent=Math.ceil(left/1000);}else{clock.className='';clock.textContent=`${pad(Math.floor(left/3600000))}:${pad(Math.floor(left%3600000/60000))}:${pad(Math.floor(left%60000/1000))}`;}}document.getElementById('back').style.display=(preview&&left>0)?'inline-block':'none';}
+setInterval(upd,200);upd();
+document.getElementById('prev').onclick=()=>{preview=true;upd();};
+document.getElementById('back').onclick=()=>{preview=false;upd();};
+const cv=document.getElementById('fx'),ctx=cv.getContext('2d');const C=["#FFD166","#EF476F","#06D6A0","#4CC9F0","#F72585","#FFFFFF","#B388FF"];
+let sp=[],f=0,lw=0;function rs(){const w=innerWidth,h=innerHeight;if(Math.abs(w-lw)<2&&Math.abs(h-cv.height)<160)return;lw=w;cv.width=w;cv.height=h;}rs();addEventListener('resize',rs);
+function burst(){const x=cv.width*(.1+Math.random()*.8),y=cv.height*(.12+Math.random()*.45),c=C[Math.random()*C.length|0],s=Math.max(1,cv.width/900);for(let i=0;i<90;i++){const a=Math.PI*2*i/90,v=(1.5+Math.random()*3.5)*s;sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:90+Math.random()*30,c});}}
+function tick(){f++;ctx.fillStyle="rgba(8,10,36,0.22)";ctx.fillRect(0,0,cv.width,cv.height);if(f%rate===0)burst();sp=sp.filter(p=>p.l>0);const r=Math.max(2.2,cv.width/600);for(const p of sp){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.985;p.l--;ctx.globalAlpha=Math.max(0,p.l/110);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(tick);}
+requestAnimationFrame(tick);
+</script></body></html>
